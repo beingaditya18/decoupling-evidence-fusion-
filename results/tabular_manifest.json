@@ -1,0 +1,56 @@
+[
+  {
+    "name": "breast_cancer_wisconsin",
+    "source": "UCI / sklearn.datasets.load_breast_cancer (UCI id=17)",
+    "licence": "CC BY 4.0",
+    "n_samples": 569,
+    "n_features": 30,
+    "n_classes": 2,
+    "sha256": "16023c32653f8156fa2cf5cfa6185347ac21f67dc76d2fe53ad7f472adf484ba"
+  },
+  {
+    "name": "ionosphere",
+    "source": "OpenML data_id=59 (UCI Ionosphere)",
+    "licence": "CC BY 4.0",
+    "n_samples": 351,
+    "n_features": 34,
+    "n_classes": 2,
+    "sha256": "0b239b501ae932ffecea1db84fbeb61cf50a06760dd1885580c4aee5c7492b9c"
+  },
+  {
+    "name": "spambase",
+    "source": "OpenML data_id=44 (UCI Spambase)",
+    "licence": "CC BY 4.0",
+    "n_samples": 4601,
+    "n_features": 57,
+    "n_classes": 2,
+    "sha256": "223ade8f75a8aa491ce382dcf2501b8f78529921954d8fd780f6de1304aff443"
+  },
+  {
+    "name": "satimage",
+    "source": "UCI ML Repository statlog/satimage (sat.trn + sat.tst)",
+    "licence": "CC BY 4.0",
+    "n_samples": 6435,
+    "n_features": 36,
+    "n_classes": 6,
+    "sha256": "ac2c6db02fd1f44e94a826f6e0175b36c1a9f31999137b807b16326231c8303c"
+  },
+  {
+    "name": "waveform",
+    "source": "OpenML data_id=60 (UCI Waveform-5000 v1)",
+    "licence": "CC BY 4.0",
+    "n_samples": 5000,
+    "n_features": 40,
+    "n_classes": 3,
+    "sha256": "625dce40429ebd237942e9313b4906c33a07b873ca8d32a49c18ae7fd649aa19"
+  },
+  {
+    "name": "occupancy_sensors",
+    "source": "UCI ML Repository Occupancy Detection (UCI id=357: datatraining.txt + datatest.txt + datatest2.txt)",
+    "licence": "CC BY 4.0",
+    "n_samples": 20560,
+    "n_features": 5,
+    "n_classes": 2,
+    "sha256": "df5686c58adfd8e78d8f84b7d965d08268e94a7e8e6118de6c8af610737d958c"
+  }
+]

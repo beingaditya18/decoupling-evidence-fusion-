@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+type: software
+message: "If you use this code, please cite the accompanying International Journal of Approximate Reasoning manuscript."
+title: "Decoupling Statistical Dependence from Semantic Contradiction in Evidence Fusion"
+version: "2.0.0"
+date-released: "2026-12-17"
+license: MIT
+repository-code: "https://github.com/beingaditya18/decoupling-evidence-fusion-"
+keywords:
+  - "evidence fusion"
+  - "Dempster-Shafer theory"
+  - "credal sets"
+  - "statistical dependence"
+  - "selective classification"
+  - "risk control"
+authors:
+  - family-names: "Mandloi"
+    given-names: "Aditya"
+    email: "adityamandloi10@gmail.com"
+    affiliation: "School of Data Science and Forecasting, Devi Ahilya Vishwavidyalaya (DAVV), Indore, India"
+  - family-names: "Gupta"
+    given-names: "Ashok Kumar"
+    email: "ashok_kumarg@yahoo.com"
+    affiliation: "School of Data Science and Forecasting, Devi Ahilya Vishwavidyalaya (DAVV), Indore, India"
+contact:
+  - family-names: "Mandloi"
+    given-names: "Aditya"
+    email: "adityamandloi10@gmail.com"
+    affiliation: "School of Data Science and Forecasting, Devi Ahilya Vishwavidyalaya (DAVV), Indore, India"
