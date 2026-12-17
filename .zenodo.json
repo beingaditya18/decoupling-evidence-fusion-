@@ -1,0 +1,25 @@
+{
+  "title": "Decoupling Statistical Dependence from Semantic Contradiction in Evidence Fusion",
+  "version": "1.0.0",
+  "upload_type": "software",
+  "description": "Official V1 reproducibility archive for the International Journal of Approximate Reasoning (Elsevier) manuscript 'Decoupling Statistical Dependence from Semantic Contradiction in Evidence Fusion'. Contains exact KKT Stage 1 pooling, Stage 2 Conflict-Modulated Credal Hull (CMCH), 28 baselines, 50-seed synthetic and 64-cell regime benchmarks, 10^6-point Learn-Then-Test (Clopper-Pearson & Hoeffding-Bentkus) verification, 5 UCI tabular datasets + UCI Occupancy Detection physical sensor benchmarks, unit tests, and automated manuscript consistency verification.",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Mandloi, Aditya",
+      "affiliation": "School of Data Science and Forecasting, Devi Ahilya Vishwavidyalaya (DAVV), Indore, India"
+    },
+    {
+      "name": "Gupta, Ashok Kumar",
+      "affiliation": "School of Data Science and Forecasting, Devi Ahilya Vishwavidyalaya (DAVV), Indore, India"
+    }
+  ],
+  "keywords": [
+    "evidence fusion",
+    "imprecise probabilities",
+    "credal sets",
+    "correlated sources",
+    "selective classification",
+    "Learn-Then-Test"
+  ]
+}

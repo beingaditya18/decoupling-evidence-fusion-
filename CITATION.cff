@@ -1,18 +1,19 @@
 cff-version: 1.2.0
 type: software
-message: "If you use this code, please cite the accompanying International Journal of Approximate Reasoning manuscript."
-title: "Decoupling Statistical Dependence from Semantic Contradiction in Evidence Fusion"
+message: "If you use this software or benchmark suite, please cite our manuscript."
+title: "Equicorrelation-Bound Evidence Pooling and Empirical Regime Boundaries for Conflict-Aware Fusion"
 version: "2.0.0"
+doi: "10.5281/zenodo.25322840"
 date-released: "2026-12-17"
 license: MIT
 repository-code: "https://github.com/beingaditya18/decoupling-evidence-fusion-"
 keywords:
   - "evidence fusion"
-  - "Dempster-Shafer theory"
+  - "imprecise probabilities"
   - "credal sets"
-  - "statistical dependence"
+  - "correlated sources"
   - "selective classification"
-  - "risk control"
+  - "Learn-Then-Test"
 authors:
   - family-names: "Mandloi"
     given-names: "Aditya"

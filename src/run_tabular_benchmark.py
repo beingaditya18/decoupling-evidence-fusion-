@@ -221,7 +221,7 @@ def _eval_methods_for_loss(val_q, te_q, y_val, y_te, mu_hat, K, L, seed, check_l
         lambda sc: (lambda q: bba_decision(*combine_cattaneo2011([summary_to_bba(q["z_cl"][h], q["v_cl"][h], mu_hat, sc[0], sc[1], K) for h in range(len(q["v_cl"]))]), L)),
         GRID_BELIEF_SC,
     )
-    out["QMD-2011 (Cautious->DS)"], _, _, _ = eval_fn(
+    out["Two-Level (Cautious->DS)"], _, _, _ = eval_fn(
         lambda sc: (lambda q: bba_decision(*combine_qmd_two_level([[summary_to_bba(q["z_all"][i], q["sig_all"][i]**2, mu_hat, sc[0], sc[1], K) for i in cl] for cl in q["clusters"]]), L)),
         GRID_BELIEF_SC,
     )
@@ -320,7 +320,7 @@ def _run_occupancy_seed(args):
 
     # Fit 1 calibrated single-sensor model per physical sensor (5 real sensors)
     # Cols: 0=Temp, 1=Humidity, 2=Light, 3=CO2, 4=HumidityRatio
-    sensor_models = [LogisticRegression(C=1.0, max_iter=200).fit(X_tr[:, [j]], y_tr) for j in range(5)]
+    sensor_models = [LogisticRegression(C=1.0, class_weight="balanced", max_iter=200).fit(X_tr[:, [j]], y_tr) for j in range(5)]
     Z_val = np.stack([probs_to_scores(m.predict_proba(X_val[:, [j]]), 2) for j, m in enumerate(sensor_models)], axis=1)
     Z_te = np.stack([probs_to_scores(m.predict_proba(X_te[:, [j]]), 2) for j, m in enumerate(sensor_models)], axis=1)
 

@@ -156,10 +156,10 @@ def run_tables_1_2() -> dict:
         lam1 = compute_lambda1(np.array([w_p, w_m]), C_mat)
         lam2 = lam1 ** 2
         lam4 = lam1 ** 4
-        _, r_xi1 = predict_cmch(np.array([z_p, z_m]), np.array([v_p, v_m]), C_mat, mu, L01, xi=1.0, beta_bounds=(0.85, 1.15))
-        _, r_xi2 = predict_cmch(np.array([z_p, z_m]), np.array([v_p, v_m]), C_mat, mu, L01, xi=2.0, beta_bounds=(0.85, 1.15))
-        _, r_xi4 = predict_cmch(np.array([z_p, z_m]), np.array([v_p, v_m]), C_mat, mu, L01, xi=4.0, beta_bounds=(0.85, 1.15))
-        _, r_b1 = predict_cmch(np.array([z_p, z_m]), np.array([v_p, v_m]), C_mat, mu, L01, xi=1.0, beta_bounds=(1.0, 1.0))
+        _, r_xi1 = predict_cmch(np.array([z_p, z_m]), np.array([v_p, v_m]), C_mat, mu, L01, xi=1.0, beta_bounds=(1.0, 1.0))
+        _, r_xi2 = predict_cmch(np.array([z_p, z_m]), np.array([v_p, v_m]), C_mat, mu, L01, xi=2.0, beta_bounds=(1.0, 1.0))
+        _, r_xi4 = predict_cmch(np.array([z_p, z_m]), np.array([v_p, v_m]), C_mat, mu, L01, xi=4.0, beta_bounds=(1.0, 1.0))
+        _, r_b1 = predict_cmch(np.array([z_p, z_m]), np.array([v_p, v_m]), C_mat, mu, L01, xi=1.0, beta_bounds=(0.85, 1.15))
 
         # Single-source beta=1 limit at rho_bar=1.0 is sigmoid(2 * 1.0 * 0.5) = 0.731059
         single_source_limit = 1.0 / (1.0 + math.exp(-2.0 * 1.0 * mu * 1.0 / 1.0))
@@ -174,7 +174,7 @@ def run_tables_1_2() -> dict:
             "min_R_xi1": float(r_xi1),
             "min_R_xi2": float(r_xi2),
             "min_R_xi4": float(r_xi4),
-            "min_R_xi1_beta1": float(r_b1),
+            "min_R_xi1_B": float(r_b1),
         })
 
     z_all = np.array([1.0, 1.0, 1.0, 1.0, 1.0, -1.0])
@@ -244,7 +244,7 @@ def run_stress_tests() -> dict:
     # S2: Heterogeneous sigmas = [0.6, 0.7, 0.8, 0.9, 1.0, 1.2] (so w* != w_naive)
     # Reports BOTH: (a) one-sided test of E[e^2] <= V_bound, and (b) paired t-test of w* vs w_naive
     rng2 = np.random.default_rng(2002)
-    N2 = 2000
+    N2 = 20000
     idx = np.arange(m)
     regimes_s2 = [
         ("Equicorrelated (rho=0.60, rho_bar=0.70)", (1 - 0.6) * np.eye(m) + 0.6 * np.ones((m, m)), 0.70),
@@ -582,11 +582,11 @@ def _eval_one_seed_full(args):
         lambda sc: (lambda q: bba_decision(*combine_florea([summary_to_bba(q["z_cl"][h], q["v_cl"][h], mu, sc[0], sc[1], K) for h in range(len(q["v_cl"]))]), L)),
         GRID_BELIEF_SC,
     )
-    out["Cattaneo-2011 (Cluster)"], _ = eval_fn(
+    out["MinConflict-BBA (Cattaneo)"], _ = eval_fn(
         lambda sc: (lambda q: bba_decision(*combine_cattaneo2011([summary_to_bba(q["z_cl"][h], q["v_cl"][h], mu, sc[0], sc[1], K) for h in range(len(q["v_cl"]))]), L)),
         GRID_BELIEF_SC,
     )
-    out["QMD-2011 (Cautious->DS)"], _ = eval_fn(
+    out["Two-Level (Cautious->DS)"], _ = eval_fn(
         lambda sc: (lambda q: bba_decision(*combine_qmd_two_level([[summary_to_bba(q["z_all"][i], q["sig_all"][i]**2, mu, sc[0], sc[1], K) for i in cl] for cl in q["clusters"]]), L)),
         GRID_BELIEF_SC,
     )
@@ -653,7 +653,7 @@ def _eval_one_seed_full(args):
     return out, ("inf" if np.isinf(hp_xi) else str(hp_xi)), ("inf" if np.isinf(hp_xi_b1) else str(hp_xi_b1)), float(mu_hat)
 
 
-def summarize_benchmark(seed_outputs: list, n_seeds: int, ref_method: str = "CMCH") -> dict:
+def summarize_benchmark(seed_outputs: list, n_seeds: int, ref_method: str = "CMCH (beta=1)") -> dict:
     rows = [o[0] for o in seed_outputs]
     xis = [o[1] for o in seed_outputs]
     xis_b1 = [o[2] for o in seed_outputs]
@@ -814,9 +814,9 @@ def _run_regime_cell(args):
         p_e = 1.0 / (1.0 + np.exp(-np.clip(2.0 * mu * z_e / v_e, -30.0, 30.0)))
         p_i = 1.0 / (1.0 + np.exp(-np.clip(2.0 * mu * z_i / v_i, -30.0, 30.0)))
 
-        # CMCH (beta=1) vs CMCH (B={0.85, 1.15}) — use canonical B={0.85, 1.15} here (matches Table 3)
-        RA0 = np.maximum(p_085, p_115)
-        RA1 = c_fp * np.maximum(1.0 - p_085, 1.0 - p_115)
+        # Primary method: CMCH (beta=1)
+        RA0 = p_100
+        RA1 = c_fp * (1.0 - p_100)
         RB0 = np.maximum(RA0, np.maximum(p_e, p_i))
         RB1 = np.maximum(RA1, c_fp * np.maximum(1.0 - p_e, 1.0 - p_i))
 
@@ -951,11 +951,10 @@ def run_ltt_population_verification() -> dict:
         lam1 = np.where(is_c, min(1.0, c_scale), 0.0)
         lxi = lam1 ** xi
         z_pool = w_e * z_e + w_i * z_i
-        p_085 = 1.0 / (1.0 + np.exp(-np.clip(2.0 * 0.85 * mu * z_pool / v_pool, -30.0, 30.0)))
-        p_115 = 1.0 / (1.0 + np.exp(-np.clip(2.0 * 1.15 * mu * z_pool / v_pool, -30.0, 30.0)))
+        p_100 = 1.0 / (1.0 + np.exp(-np.clip(2.0 * 1.00 * mu * z_pool / v_pool, -30.0, 30.0)))
         p_e = 1.0 / (1.0 + np.exp(-np.clip(2.0 * mu * z_e / v_e, -30.0, 30.0)))
         p_i = 1.0 / (1.0 + np.exp(-np.clip(2.0 * mu * z_i / v_i, -30.0, 30.0)))
-        RA0, RA1 = np.maximum(p_085, p_115), c_fp * np.maximum(1.0 - p_085, 1.0 - p_115)
+        RA0, RA1 = p_100, c_fp * (1.0 - p_100)
         RB0, RB1 = np.maximum(RA0, np.maximum(p_e, p_i)), np.maximum(RA1, c_fp * np.maximum(1.0 - p_e, 1.0 - p_i))
         R0 = (1.0 - lxi) * RA0 + lxi * RB0
         R1 = (1.0 - lxi) * RA1 + lxi * RB1
@@ -1062,16 +1061,16 @@ def generate_figures(all_res: dict):
     sel_f1 = [
         ("Oracle Bayes", "Oracle Bayes"),
         ("LogReg (ClusterFeat)", "LogReg (ClusterFeat)"),
-        ("Cattaneo-2011 (Cluster)", "Cattaneo-2011 (Cluster)"),
+        ("MinConflict-BBA (Cattaneo)", "MinConflict-BBA (Cattaneo)"),
         ("DS (Cluster)", "DS (Cluster)"),
         ("GradedGate", "GradedGate"),
         ("CMCH (beta=1)", "CMCH (β = 1)"),
-        ("CMCH (est. mu_hat)", "CMCH (est. μ̂)"),
-        ("CMCH", "CMCH"),
+        ("CMCH (beta=1, est. mu_hat)", "CMCH (β = 1, est. μ̂)"),
+        ("CMCH", "CMCH (Θ = {0.85, 1.15})"),
         ("AbstainConflict", "AbstainConflict"),
         ("Shrinkage + CMCH", "Shrinkage + CMCH"),
         ("Minimax (lambda=0)", "Minimax (λ = 0)"),
-        ("QMD-2011 (Cautious->DS)", "QMD-2011 (Cautious→DS)"),
+        ("Two-Level (Cautious->DS)", "Cautious→DS (fixed)"),
         ("Naive (sum z/sigma^2)", "Naive (sum z/σ²)"),
     ]
     sel_f1 = [(k, lbl) for k, lbl in sel_f1 if k in t4]
@@ -1099,16 +1098,16 @@ def generate_figures(all_res: dict):
     # Figure 2: K=4 Asymmetric Regime AURC
     r4 = all_res["table6_regimes"]["R4_K4_Asym"]["methods"]
     sel_f2 = [
-        ("CMCH", "CMCH"),
+        ("CMCH", "CMCH (Θ = {0.85, 1.15})"),
         ("CMCH (beta=1)", "CMCH (β = 1)"),
-        ("CMCH (est. mu_hat)", "CMCH (est. μ̂)"),
+        ("CMCH (beta=1, est. mu_hat)", "CMCH (β = 1, est. μ̂)"),
         ("LogReg (ClusterFeat)", "LogReg (ClusterFeat)"),
         ("Minimax (lambda=0)", "Minimax (λ = 0)"),
         ("DS (Cluster)", "DS (Cluster)"),
         ("GradedGate", "GradedGate"),
-        ("Cattaneo-2011 (Cluster)", "Cattaneo-2011 (Cluster)"),
+        ("MinConflict-BBA (Cattaneo)", "MinConflict-BBA (Cattaneo)"),
         ("AbstainConflict", "AbstainConflict"),
-        ("QMD-2011 (Cautious->DS)", "QMD-2011 (Cautious→DS)"),
+        ("Two-Level (Cautious->DS)", "Cautious→DS (fixed)"),
         ("Naive (sum z/sigma^2)", "Naive (sum z/σ²)"),
     ]
     sel_f2 = [(k, lbl) for k, lbl in sel_f2 if k in r4]
