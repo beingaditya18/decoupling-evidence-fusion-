@@ -1,6 +1,5 @@
 # Decoupling Statistical Dependence from Semantic Contradiction in Evidence Fusion
 
-Official reproducibility repository for the *International Journal of Approximate Reasoning* (Elsevier) manuscript:
 
 > **Decoupling Statistical Dependence from Semantic Contradiction in Evidence Fusion: Equicorrelation-Bound Pooling, Exact Conflict-Modulated Credal Hulls, and Regime Boundaries**
 
